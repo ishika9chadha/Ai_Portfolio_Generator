@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.name }} | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="#" class="brand">{{ data.name }}</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            {% if data.skill_categories %}<a href="#skills">Skills</a>{% endif %}
+            {% if data.projects %}<a href="#projects">Projects</a>{% endif %}
+            {% if data.experience %}<a href="#experience">Experience</a>{% endif %}
+            {% if data.education %}<a href="#education">Education</a>{% endif %}
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+    {% if data.role_badge %}
+    <div class="role-badge">
+        🎓 {{ data.role_badge }}
+    </div>
+    {% endif %}
+
+    <h1>Hi, I'm {{ data.name }}.</h1>
+
+    {% if data.tagline %}
+    <p class="tagline">{{ data.tagline }}</p>
+    {% endif %}
+
+    <div class="hero-buttons">
+        {% if data.projects %}
+        <a href="#projects" class="btn btn-primary">View My Work ↗</a>
+        {% endif %}
+        <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+{% if data.about_bio %}
+<section id="about" class="section">
+    <div class="section-label">GET TO KNOW ME</div>
+    <h2>About Me</h2>
+    <div class="about-card">
+        <p>{{ data.about_bio }}</p>
+    </div>
+</section>
+{% endif %}
+
+<!-- SKILLS -->
+{% if data.skill_categories %}
+<section id="skills" class="section">
+    <div class="section-label">MY TOOLKIT</div>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+        {% for category in data.skill_categories %}
+        {% if category.skills %}
+        <div class="skill-card">
+            <h3>{{ category.category_name }}</h3>
+            <div class="skill-pills">
+                {% for skill in category.skills %}
+                <span>{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- PROJECTS -->
+{% if data.projects %}
+<section id="projects" class="section">
+    <div class="section-label">PORTFOLIO</div>
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+        {% for project in data.projects %}
+        <div class="project-card">
+            <div>
+                <h3>{{ project.title }}</h3>
+                {% if project.description %}
+                <p>{{ project.description }}</p>
+                {% endif %}
+                {% if project.technologies %}
+                <div class="skill-pills">
+                    {% for technology in project.technologies %}
+                    <span>{{ technology }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% if project.link %}
+            <a href="{{ project.link }}" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- EXPERIENCE -->
+{% if data.experience %}
+<section id="experience" class="section">
+    <div class="section-label">CAREER</div>
+    <h2>Work Experience</h2>
+    <div class="timeline">
+        {% for experience in data.experience %}
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3>{{ experience.role }}</h3>
+            {% if experience.company %}
+            <div class="company">{{ experience.company }}</div>
+            {% endif %}
+            {% if experience.dates %}
+            <div class="date">{{ experience.dates }}</div>
+            {% endif %}
+            {% if experience.responsibilities %}
+            <ul>
+                {% for responsibility in experience.responsibilities %}
+                <li>{{ responsibility }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- EDUCATION -->
+{% if data.education %}
+<section id="education" class="section">
+    <div class="section-label">ACADEMICS</div>
+    <h2>Education</h2>
+    <div class="timeline">
+        {% for education in data.education %}
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3>{{ education.institution }}</h3>
+            {% if education.degree %}
+            <div class="company">{{ education.degree }}</div>
+            {% endif %}
+            {% if education.year %}
+            <div class="date">{{ education.year }}</div>
+            {% endif %}
+            {% if education.details %}
+            <p>{{ education.details }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- CERTIFICATIONS + ACHIEVEMENTS -->
+{% if data.certifications or data.achievements %}
+<section class="section">
+    <div class="section-label">RECOGNITION</div>
+    <h2>Certifications & Achievements</h2>
+    <div class="recognition-grid">
+        {% for certification in data.certifications %}
+        <div class="recognition-card">
+            <div class="recognition-icon">📜</div>
+            <h3>{{ certification.title }}</h3>
+            {% if certification.issuer %}
+            <p>{{ certification.issuer }}{% if certification.year %} • {{ certification.year }}{% endif %}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        {% for achievement in data.achievements %}
+        <div class="recognition-card">
+            <div class="recognition-icon">🏆</div>
+            <h3>{{ achievement.title }}</h3>
+            {% if achievement.description %}
+            <p>{{ achievement.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+</main>
+
+<!-- CONTACT -->
+<footer id="contact">
+    <div class="section-label">CONTACT</div>
+    <h2>Let's Connect</h2>
+    <p>I'm always open to new projects, collaborations, and opportunities.</p>
+    <div class="contact-links">
+        {% if data.contact.email %}
+        <a href="mailto:{{ data.contact.email }}">✉️ {{ data.contact.email }}</a>
+        {% endif %}
+        {% if data.contact.phone %}
+        <a href="tel:{{ data.contact.phone }}">📞 {{ data.contact.phone }}</a>
+        {% endif %}
+        {% if data.contact.linkedin %}
+        <a href="{% if data.contact.linkedin.startswith('http://') or data.contact.linkedin.startswith('https://') %}{{ data.contact.linkedin }}{% else %}https://{{ data.contact.linkedin }}{% endif %}" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+        {% endif %}
+        {% if data.contact.github %}
+        <a href="{% if data.contact.github.startswith('http://') or data.contact.github.startswith('https://') %}{{ data.contact.github }}{% else %}https://{{ data.contact.github }}{% endif %}" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
+        {% endif %}
+    </div>
+    <div class="copyright">
+        © 2026 {{ data.name }}
+    </div>
+</footer>
+
+</body>
+</html>

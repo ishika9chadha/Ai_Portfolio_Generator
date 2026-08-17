@@ -1,0 +1,52 @@
+AARAV SHARMA
+
+Computer Science Student | AI & Machine Learning Enthusiast
+
+ABOUT
+B.Tech Computer Science student interested in Python, Artificial Intelligence, Machine Learning, and web development. Enjoys building practical projects and learning new technologies.
+
+EDUCATION
+
+Bachelor of Technology in Computer Science and Engineering
+GLA University
+2025 - Present
+
+TECHNICAL SKILLS
+
+Programming: Python, C, JavaScript
+Web: HTML, CSS, JavaScript
+AI/ML: Machine Learning, Data Preprocessing
+Tools: Pandas, NumPy, Jupyter Notebook, Git, GitHub
+
+PROJECTS
+
+AI-Assisted Resume Portfolio Generator
+A Python application that converts resume information into a structured personal portfolio using the Gemini API.
+Technologies: Python, Gemini API, HTML, CSS
+
+Data Analysis Project
+A beginner-level Python project for cleaning, analyzing, and visualizing data.
+Technologies: Python, Pandas, NumPy, Matplotlib
+
+EXPERIENCE
+
+Student Developer
+Academic Projects
+2025 - Present
+Worked on programming and web development projects and practiced debugging and problem solving.
+
+CERTIFICATIONS
+
+Python Programming Fundamentals
+Online Learning Program
+2026
+
+ACHIEVEMENTS
+
+Completed academic projects using Python and web technologies.
+
+CONTACT
+
+Email: aarav.sharma@example.com
+LinkedIn: https://www.linkedin.com/in/aarav-sharma
+GitHub: https://github.com/aarav-sharma
